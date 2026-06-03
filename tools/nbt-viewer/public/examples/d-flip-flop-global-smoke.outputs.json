@@ -1,0 +1,13 @@
+{
+  "format": "redspiler.outputs.v1",
+  "outputs": [
+    {
+      "name": "q",
+      "position": [
+        22,
+        6,
+        5
+      ]
+    }
+  ]
+}
