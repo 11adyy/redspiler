@@ -205,7 +205,7 @@ pub fn load_prepared_pnr_snapshot(
     }
     let manifest: CandidateLibraryManifest =
         serde_json::from_slice(&source.read("candidates/index.json")?)?;
-    if manifest.format != CANDIDATE_LIBRARY_FORMAT {
+    if !crate::compat::format_matches(&manifest.format, CANDIDATE_LIBRARY_FORMAT) {
         eyre::bail!("unsupported candidate library format `{}`", manifest.format);
     }
     let expected_fingerprint = prepare_config_fingerprint(&effective_config, &topology);

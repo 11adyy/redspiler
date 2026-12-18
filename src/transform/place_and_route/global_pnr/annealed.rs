@@ -116,7 +116,7 @@ pub fn placement_candidates_annealed(
         );
     }
 
-    if std::env::var_os("REDSPILER_DEBUG_ANNEALED").is_some() {
+    if crate::compat::var_os("REDSPILER_DEBUG_ANNEALED").is_some() {
         for (attempt, solution) in solutions.iter().enumerate() {
             eprintln!("[annealed] attempt {attempt}:");
             for (index, (name, candidate)) in selected.iter().enumerate() {

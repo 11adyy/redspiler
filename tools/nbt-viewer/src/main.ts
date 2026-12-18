@@ -81,7 +81,7 @@ type SnapshotArtifact = {
   path: string;
 };
 type SnapshotManifest = {
-  format: 'redspiler.snapshot.v1';
+  format: 'redspiler.snapshot.v1' | 'redstone-compiler.snapshot.v1';
   status: 'success' | 'failed' | 'aborted';
   top_module?: string;
   final_nbt?: string;
@@ -147,7 +147,7 @@ type SnapshotDebugEntity = {
   parent_scope?: string;
 };
 type SnapshotSourceMap = {
-  format: 'redspiler.source-map.v1';
+  format: 'redspiler.source-map.v1' | 'redstone-compiler.source-map.v1';
   locations: SnapshotDebugLocation[];
   entities: Record<string, SnapshotDebugEntity>;
   relations: SnapshotDebugRelation[];
@@ -1898,7 +1898,7 @@ async function parseSnapshot(files: File[]): Promise<LoadedSnapshot | undefined>
     } catch {
       continue;
     }
-    if (manifest.format !== 'redspiler.snapshot.v1' || !Array.isArray(manifest.artifacts)) continue;
+    if (!['redspiler.snapshot.v1', 'redstone-compiler.snapshot.v1'].includes(manifest.format) || !Array.isArray(manifest.artifacts)) continue;
 
     const manifestPath = normalizePath(getDisplayPath(manifestFile));
     const rootPrefix = manifestPath.slice(0, -'manifest.json'.length);
@@ -1915,7 +1915,7 @@ async function parseSnapshot(files: File[]): Promise<LoadedSnapshot | undefined>
     if (sourceMapFile) {
       try {
         const parsed = JSON.parse(await sourceMapFile.text()) as SnapshotSourceMap;
-        if (parsed.format === 'redspiler.source-map.v1'
+        if (['redspiler.source-map.v1', 'redstone-compiler.source-map.v1'].includes(parsed.format)
           && Array.isArray(parsed.locations)
           && parsed.documents && typeof parsed.documents === 'object') {
           sourceMap = parsed;

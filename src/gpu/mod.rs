@@ -20,7 +20,7 @@ use crate::world::World3D;
 
 /// True when the user opted into the GPU backend.
 pub fn enabled() -> bool {
-    std::env::var_os("REDSPILER_GPU").is_some()
+    crate::compat::var_os("REDSPILER_GPU").is_some()
 }
 
 struct GpuState {

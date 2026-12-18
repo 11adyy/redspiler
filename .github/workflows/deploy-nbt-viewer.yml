@@ -2,6 +2,11 @@ name: Deploy NBT Viewer
 
 on:
   workflow_dispatch:
+    inputs:
+      deploy_pages:
+        description: Publish the built viewer to GitHub Pages
+        type: boolean
+        default: false
   pull_request:
     paths:
       - '.github/workflows/deploy-nbt-viewer.yml'
@@ -12,7 +17,7 @@ on:
       - 'tools/nbt-viewer/**'
   push:
     branches:
-      - master
+      - main
     paths:
       - '.github/workflows/deploy-nbt-viewer.yml'
       - 'Cargo.lock'
@@ -84,17 +89,17 @@ jobs:
           VITE_BASE_PATH: /redspiler/
 
       - name: Setup Pages
-        if: github.event_name != 'pull_request'
+        if: github.event_name == 'workflow_dispatch' && inputs.deploy_pages
         uses: actions/configure-pages@v5
 
       - name: Upload Pages artifact
-        if: github.event_name != 'pull_request'
+        if: github.event_name == 'workflow_dispatch' && inputs.deploy_pages
         uses: actions/upload-pages-artifact@v3
         with:
           path: tools/nbt-viewer/dist
 
   deploy:
-    if: github.event_name != 'pull_request'
+    if: github.event_name == 'workflow_dispatch' && inputs.deploy_pages
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

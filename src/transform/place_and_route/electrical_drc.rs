@@ -127,7 +127,7 @@ pub fn debug_enabled() -> bool {
         1 => true,
         2 => false,
         _ => {
-            let enabled = std::env::var_os("REDSPILER_DEBUG_PECA").is_some();
+            let enabled = crate::compat::var_os("REDSPILER_DEBUG_PECA").is_some();
             FLAG.store(if enabled { 1 } else { 2 }, Ordering::Relaxed);
             enabled
         }
@@ -143,7 +143,7 @@ pub fn enforce_enabled() -> bool {
         1 => true,
         2 => false,
         _ => {
-            let enabled = std::env::var_os("REDSPILER_PECA_ENFORCE").is_some();
+            let enabled = crate::compat::var_os("REDSPILER_PECA_ENFORCE").is_some();
             FLAG.store(if enabled { 1 } else { 2 }, Ordering::Relaxed);
             enabled
         }

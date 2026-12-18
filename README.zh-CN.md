@@ -290,4 +290,4 @@ cargo test --release --features gpu -- --skip test_generate_component --test-thr
 
 ---
 
-*README 中的性能数字是参考配置下的值*
+*本 README 中的性能数字是上述配置的预测值。使用 `REDSPILER_BENCH=<name>` 运行基准测试以获得实测结果。*

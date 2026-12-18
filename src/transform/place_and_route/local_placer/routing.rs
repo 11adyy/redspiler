@@ -323,7 +323,7 @@ pub(super) fn generate_torch_place_and_routes(
 }
 
 fn route_quota() -> usize {
-    std::env::var("REDSPILER_ROUTE_QUOTA")
+    crate::compat::var("REDSPILER_ROUTE_QUOTA")
         .ok()
         .and_then(|value| value.parse().ok())
         .unwrap_or(0)
@@ -381,7 +381,7 @@ fn direct_bound_positions(world: &World3D, source: Position) -> HashSet<Position
 }
 
 fn placement_sample_cap() -> usize {
-    std::env::var("REDSPILER_PLACEMENT_SAMPLE_CAP")
+    crate::compat::var("REDSPILER_PLACEMENT_SAMPLE_CAP")
         .ok()
         .and_then(|value| value.parse().ok())
         .filter(|cap| *cap > 0)

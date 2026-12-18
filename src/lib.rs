@@ -1,6 +1,7 @@
 #![feature(let_chains)]
 
 pub mod cluster;
+pub mod compat;
 pub mod graph;
 #[cfg(feature = "gpu")]
 pub mod gpu;

@@ -54,7 +54,7 @@ pub(super) fn load(
     let manifest: CacheManifest = serde_json::from_slice(
         &std::fs::read(&index).wrap_err_with(|| format!("read {}", index.display()))?,
     )?;
-    if manifest.format != CACHE_FORMAT {
+    if !crate::compat::format_matches(&manifest.format, CACHE_FORMAT) {
         return Ok(None);
     }
 

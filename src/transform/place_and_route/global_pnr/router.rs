@@ -829,7 +829,7 @@ fn route_top_input_ports(
 
         let input_sources = external_input_sources(route_world, input_index, &sinks);
         if input_sources.is_empty() {
-            if std::env::var_os("REDSPILER_DEBUG_INPUT_SWITCH").is_some() {
+            if crate::compat::var_os("REDSPILER_DEBUG_INPUT_SWITCH").is_some() {
                 let max_x = route_world
                     .iter_block()
                     .into_iter()
@@ -1880,7 +1880,7 @@ fn external_input_candidate_cost(
 }
 
 fn build_external_input_source(world: &World3D, switch: Position) -> Option<ExternalInputSource> {
-    let debug = std::env::var_os("REDSPILER_DEBUG_INPUT_SWITCH").is_some();
+    let debug = crate::compat::var_os("REDSPILER_DEBUG_INPUT_SWITCH").is_some();
     let switch_block = input_switch_block();
     let route_source = switch.walk(switch_block.direction)?;
     let route_source_support = route_source.down()?;

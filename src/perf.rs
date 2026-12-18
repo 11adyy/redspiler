@@ -53,7 +53,7 @@ pub const LOCAL_WORK_LIMIT: usize = 2_000_000;
 pub const LOCAL_CLONE_LIMIT: usize = 10_000_000;
 
 pub fn local_clone_limit() -> usize {
-    std::env::var("REDSPILER_LOCAL_CLONE_LIMIT")
+    crate::compat::var("REDSPILER_LOCAL_CLONE_LIMIT")
         .ok()
         .and_then(|value| value.parse().ok())
         .unwrap_or(LOCAL_CLONE_LIMIT)
@@ -68,7 +68,7 @@ pub fn verbose() -> bool {
         1 => true,
         2 => false,
         _ => {
-            let enabled = std::env::var_os("REDSPILER_PERF").is_some();
+            let enabled = crate::compat::var_os("REDSPILER_PERF").is_some();
             VERBOSE.store(if enabled { 1 } else { 2 }, Ordering::Relaxed);
             enabled
         }

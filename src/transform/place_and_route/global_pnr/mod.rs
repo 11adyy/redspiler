@@ -1800,7 +1800,7 @@ fn search_layout_combinations(
             combination_index + 1,
             placement_attempts.len()
         ));
-        if std::env::var_os("REDSPILER_DEBUG_PLACEMENT").is_some() {
+        if crate::compat::var_os("REDSPILER_DEBUG_PLACEMENT").is_some() {
             for (attempt, placed) in placement_attempts.iter().enumerate() {
                 eprintln!("[placement] combination {combination_index} attempt {attempt}:");
                 for module in placed {

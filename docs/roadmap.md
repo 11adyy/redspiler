@@ -1,6 +1,6 @@
 # Project Roadmap and Tracking
 
-This document is the living plan for evolving redspiler into a
+This document is the living plan for evolving Redstone Compiler into a
 Minecraft FPGA/ASIC-style backend. It records the overall goal, the current
 state, the remaining steps, and the working agreements. Update it whenever a
 round lands.

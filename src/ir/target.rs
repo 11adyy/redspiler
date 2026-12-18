@@ -214,13 +214,14 @@ impl MappingSpec {
     }
 
     pub fn from_json(source: &str) -> eyre::Result<Self> {
-        let spec: Self = serde_json::from_str(source).context("parse mapping spec JSON")?;
-        if spec.format != MAPPING_SPEC_FORMAT {
+        let mut spec: Self = serde_json::from_str(source).context("parse mapping spec JSON")?;
+        if !crate::compat::format_matches(&spec.format, MAPPING_SPEC_FORMAT) {
             eyre::bail!(
                 "unsupported mapping spec format `{}`, expected `{MAPPING_SPEC_FORMAT}`",
                 spec.format
             );
         }
+        spec.format = MAPPING_SPEC_FORMAT.to_owned();
         Ok(spec)
     }
 

@@ -90,7 +90,7 @@ fn apply_cell_library(config: &mut GlobalPnrConfig, library: Option<CellLibrary>
 fn main() -> eyre::Result<()> {
     tracing_subscriber::fmt::init();
     let opt = CompilerOption::from_args();
-    redspiler::perf::set_verbose(std::env::var_os("REDSPILER_PERF").is_some());
+    redspiler::perf::set_verbose(redspiler::compat::var_os("REDSPILER_PERF").is_some());
     if let Some(megabytes) = opt.memory_budget_mb {
         redspiler::perf::set_budget_mb(megabytes);
     }

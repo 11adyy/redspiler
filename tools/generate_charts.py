@@ -137,5 +137,3 @@ if __name__ == "__main__":
     gpu_speedup()
     stage_breakdown()
     print(f"wrote charts to {OUT}")
-
-

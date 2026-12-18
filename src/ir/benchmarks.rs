@@ -382,7 +382,7 @@ fn benchmark_pathfinder_baseline() -> eyre::Result<()> {
         place_and_route_logical_design, GlobalPnrConfig,
     };
 
-    let filter = std::env::var("REDSPILER_BENCH").ok();
+    let filter = crate::compat::var("REDSPILER_BENCH").ok();
     let mut results = Vec::new();
     for (name, source) in BENCHMARKS {
         if filter.as_deref().is_some_and(|filter| filter != *name) {
@@ -509,7 +509,7 @@ fn benchmark_placement_engines_baseline() -> eyre::Result<()> {
         place_and_route_logical_design, GlobalPnrConfig, GlobalSearchConfig,
     };
 
-    let filter = std::env::var("REDSPILER_BENCH").ok();
+    let filter = crate::compat::var("REDSPILER_BENCH").ok();
     let mut results = Vec::new();
     for (name, source) in BENCHMARKS {
         if filter.as_deref().is_some_and(|filter| filter != *name) {

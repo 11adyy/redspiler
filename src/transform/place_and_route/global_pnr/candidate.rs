@@ -306,7 +306,7 @@ fn truth_debug_enabled() -> bool {
         1 => true,
         2 => false,
         _ => {
-            let enabled = std::env::var_os("REDSPILER_DEBUG_TRUTH_TABLE").is_some();
+            let enabled = crate::compat::var_os("REDSPILER_DEBUG_TRUTH_TABLE").is_some();
             FLAG.store(if enabled { 1 } else { 2 }, Ordering::Relaxed);
             enabled
         }
@@ -1115,7 +1115,7 @@ mod tests {
             leak_sampling: false,
             route_torch_directly: true,
             materialize_outputs: false,
-            torch_placement_strategy: if std::env::var_os("REDSPILER_REPRO_TORCH_STRATEGY").is_some() {
+            torch_placement_strategy: if crate::compat::var_os("REDSPILER_REPRO_TORCH_STRATEGY").is_some() {
                 TorchPlacementStrategy::AnywhereNonAdjacent
             } else {
                 TorchPlacementStrategy::DirectOnly

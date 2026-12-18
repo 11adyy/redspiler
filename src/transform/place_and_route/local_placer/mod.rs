@@ -102,7 +102,7 @@ fn connectivity_debug_enabled() -> bool {
         1 => true,
         2 => false,
         _ => {
-            let enabled = std::env::var_os("REDSPILER_DEBUG_CONNECTIVITY").is_some();
+            let enabled = crate::compat::var_os("REDSPILER_DEBUG_CONNECTIVITY").is_some();
             FLAG.store(if enabled { 1 } else { 2 }, Ordering::Relaxed);
             enabled
         }
@@ -151,7 +151,7 @@ const LEAK_SAMPLING_QUEUE_THRESHOLD: usize = 10_000;
 const FRONTIER_CAP: usize = 16_384;
 
 fn frontier_cap() -> usize {
-    std::env::var("REDSPILER_FRONTIER_CAP")
+    crate::compat::var("REDSPILER_FRONTIER_CAP")
         .ok()
         .and_then(|value| value.parse().ok())
         .unwrap_or(FRONTIER_CAP)

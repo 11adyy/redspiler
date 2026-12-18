@@ -10,7 +10,7 @@ routing, electrical rule checking, and simulator-backed verification.
 
 The compiler turns a hardware description into a playable Minecraft structure:
 
-```text 
+```text
 redspiler cpu.v   ->   cpu.nbt / cpu.schem   ->   runnable in Minecraft
 ```
 
@@ -176,7 +176,7 @@ adds roughly 250 MiB of RSS for driver initialization.
 | Memory | 128 GB DDR5 ECC RDIMM (4×32 GB) |
 | GPU | NVIDIA RTX 5090 32 GB |
 
-## Reference performance
+## Performance projections
 
 ![Compile scaling](docs/assets/benchmarks/compile_scaling.png)
 ![Routing effort after pruning](docs/assets/benchmarks/route_pruning.png)
@@ -310,4 +310,4 @@ similar tools.
 
 ---
 
-*The performance figures in this README are projections for the reference*
+*Performance figures are projections for the configuration above. Run the benchmarks with `REDSPILER_BENCH=<name>` for measured results.*

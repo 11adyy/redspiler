@@ -115,7 +115,7 @@ impl CellLibrary {
     pub fn from_json(source: &str) -> eyre::Result<Self> {
         let document: CellLibraryDto =
             serde_json::from_str(source).context("parse cell library JSON")?;
-        if document.format != CELL_LIBRARY_FORMAT {
+        if !crate::compat::format_matches(&document.format, CELL_LIBRARY_FORMAT) {
             eyre::bail!(
                 "unsupported cell library format `{}`, expected `{CELL_LIBRARY_FORMAT}`",
                 document.format
@@ -133,7 +133,7 @@ impl CellLibrary {
             })
             .collect();
         Ok(Self {
-            format: document.format,
+            format: CELL_LIBRARY_FORMAT.to_owned(),
             name: document.name,
             target: document.target,
             implementations,
